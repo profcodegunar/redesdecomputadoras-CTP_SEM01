@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes de Computadoras - Material de Estudios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        dark: '#181818'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .network-animation {
+            animation: pulse 2s infinite;
+        }
+        .data-flow {
+            animation: dataFlow 3s infinite;
+        }
+        @keyframes dataFlow {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+        .topology-diagram {
+            transition: all 0.3s ease;
+        }
+        .topology-diagram:hover {
+            transform: scale(1.05);
+        }
+        .layer-animation {
+            animation: layerPulse 4s infinite;
+        }
+        @keyframes layerPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-dark text-gray-900 dark:text-white">
+    <!-- Header -->
+    <header class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-2xl font-bold">🌐 Redes de Computadoras</h1>
+                <div class="text-sm italic">
+                    "Conectando el mundo, un cable a la vez"
+                </div>
+            </div>
+            <nav class="mt-4">
+                <div class="flex flex-wrap gap-2 md:gap-4">
+                    <button onclick="showSection('inicio')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">🏠 Inicio</button>
+                    <button onclick="showSection('fundamentos')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">📡 Fundamentos</button>
+                    <button onclick="showSection('tipos')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">🔗 Tipos de Redes</button>
+                    <button onclick="showSection('modelos')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">📋 Modelos</button>
+                    <button onclick="showSection('topologias')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">🕸️ Topologías</button>
+                    <button onclick="showSection('ip')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">🔢 Protocolo IP</button>
+                    <button onclick="showSection('configuracion')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">⚙️ Configuración</button>
+                    <button onclick="showSection('examen')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">📝 Examen</button>
+                    <button onclick="showSection('actividades')" class="nav-btn bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-2 rounded text-sm transition-all">🎯 Actividades</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Inicio Section -->
+        <section id="inicio" class="section-content fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-bold mb-4 text-primary">Bienvenidos al Mundo de las Redes</h2>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">"La red es la computadora del futuro"</p>
+                
+                <div class="network-animation inline-block mb-8">
+                    <svg width="300" height="200" viewBox="0 0 300 200" class="mx-auto">
+                        <!-- Central Hub -->
+                        <circle cx="150" cy="100" r="20" fill="#5D5CDE" stroke="#3B82F6" stroke-width="3"/>
+                        <text x="150" y="105" text-anchor="middle" fill="white" font-size="12" font-weight="bold">HUB</text>
+                        
+                        <!-- Connected Devices -->
+                        <circle cx="50" cy="50" r="12" fill="#10B981"/>
+                        <circle cx="250" cy="50" r="12" fill="#10B981"/>
+                        <circle cx="50" cy="150" r="12" fill="#10B981"/>
+                        <circle cx="250" cy="150" r="12" fill="#10B981"/>
+                        <circle cx="150" cy="30" r="12" fill="#F59E0B"/>
+                        <circle cx="150" cy="170" r="12" fill="#F59E0B"/>
+                        
+                        <!-- Connection Lines -->
+                        <line x1="130" y1="100" x2="62" y2="62" stroke="#6B7280" stroke-width="2"/>
+                        <line x1="170" y1="100" x2="238" y2="62" stroke="#6B7280" stroke-width="2"/>
+                        <line x1="130" y1="100" x2="62" y2="138" stroke="#6B7280" stroke-width="2"/>
+                        <line x1="170" y1="100" x2="238" y2="138" stroke="#6B7280" stroke-width="2"/>
+                        <line x1="150" y1="80" x2="150" y2="42" stroke="#6B7280" stroke-width="2"/>
+                        <line x1="150" y1="120" x2="150" y2="158" stroke="#6B7280" stroke-width="2"/>
+                        
+                        <!-- Data Flow Animation -->
+                        <circle cx="0" cy="0" r="3" fill="#EF4444" class="data-flow">
+                            <animateMotion dur="3s" repeatCount="indefinite">
+                                <path d="M 62,62 L 150,100"/>
+                            </animateMotion>
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-3">🎯 Objetivos del Curso</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Comprender los fundamentos de las redes</li>
+                        <li>• Conocer los tipos y topologías de redes</li>
+                        <li>• Dominar los modelos OSI y TCP/IP</li>
+                        <li>• Configurar redes básicas</li>
+                        <li>• Manejar direcciones IP</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-500 to-teal-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-3">📚 Contenidos</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Fundamentos de redes</li>
+                        <li>• Tipos de redes (LAN, WAN, MAN, PAN)</li>
+                        <li>• Modelos de referencia</li>
+                        <li>• Topologías de red</li>
+                        <li>• Protocolo IP y configuración</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-500 to-red-600 text-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-3">🏆 Evaluación</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Examen teórico: 40%</li>
+                        <li>• Proyectos prácticos: 35%</li>
+                        <li>• Retos y tareas: 20%</li>
+                        <li>• Participación: 5%</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-gray-100 dark:bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">📖 Plan de Estudios</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-2 text-blue-600">Clase 1: Fundamentos de Redes</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Introducción a las redes</li>
+                            <li>• Tipos de redes</li>
+                            <li>• Modelos de referencia</li>
+                            <li>• Topologías básicas</li>
+                            <li>• Armado de red básica</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-green-600">Clase 2: Protocolo IP y Configuración</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Protocolo de Internet (IP)</li>
+                            <li>• Tipos de direcciones IP</li>
+                            <li>• Asignación de IP en LAN</li>
+                            <li>• Configuración manual</li>
+                            <li>• Práctica de configuración</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fundamentos Section -->
+        <section id="fundamentos" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">📡 Fundamentos de Redes</h2>
+            
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-6 rounded-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4">¿Qué es una Red de Computadoras?</h3>
+                <p class="text-lg">Una red de computadoras es un conjunto de dispositivos interconectados que pueden comunicarse y compartir recursos como datos, aplicaciones, hardware y servicios.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">🎯 Objetivos de las Redes</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold">Compartir Recursos</h4>
+                                <p class="text-sm">Archivos, impresoras, aplicaciones y hardware</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold">Comunicación</h4>
+                                <p class="text-sm">Email, mensajería, videoconferencias</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold">Centralización</h4>
+                                <p class="text-sm">Gestión centralizada de datos y servicios</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold">4</div>
+                            <div>
+                                <h4 class="font-bold">Respaldo y Seguridad</h4>
+                                <p class="text-sm">Backup automático y control de acceso</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🔧 Componentes Básicos</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-100 dark:bg-blue-900 p-4 rounded">
+                            <h4 class="font-bold mb-2">Hardware de Red</h4>
+                            <ul class="text-sm list-disc list-inside">
+                                <li>Routers - Enrutan datos entre redes</li>
+                                <li>Switches - Conectan dispositivos en una LAN</li>
+                                <li>Hubs - Dispositivos de conexión básicos</li>
+                                <li>Cables - Ethernet, fibra óptica</li>
+                                <li>Access Points - Conexión inalámbrica</li>
+                            </ul>
+                        </div>
+                        <div class="bg-purple-100 dark:bg-purple-900 p-4 rounded">
+                            <h4 class="font-bold mb-2">Software de Red</h4>
+                            <ul class="text-sm list-disc list-inside">
+                                <li>Sistema Operativo de Red</li>
+                                <li>Protocolos de comunicación</li>
+                                <li>Drivers de tarjetas de red</li>
+                                <li>Software de gestión</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-yellow-50 dark:bg-yellow-900 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 text-yellow-800 dark:text-yellow-200">🌟 Importancia de las Redes en la Era Moderna</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-yellow-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl">💼</span>
+                        </div>
+                        <h4 class="font-bold mb-2">Empresas</h4>
+                        <p class="text-sm">Colaboración, productividad y eficiencia empresarial</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-yellow-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl">🎓</span>
+                        </div>
+                        <h4 class="font-bold mb-2">Educación</h4>
+                        <p class="text-sm">E-learning, recursos compartidos y educación a distancia</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-yellow-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl">🏥</span>
+                        </div>
+                        <h4 class="font-bold mb-2">Salud</h4>
+                        <p class="text-sm">Telemedicina, historias clínicas digitales</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">📊 Evolución de las Redes</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-red-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold">1960s</div>
+                        <div>
+                            <h4 class="font-bold">ARPANET</h4>
+                            <p class="text-sm">Primera red de computadoras, precursora de Internet</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-orange-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold">1980s</div>
+                        <div>
+                            <h4 class="font-bold">Ethernet</h4>
+                            <p class="text-sm">Estándar para redes locales, tecnología dominante</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold">1990s</div>
+                        <div>
+                            <h4 class="font-bold">Internet Comercial</h4>
+                            <p class="text-sm">World Wide Web, navegadores web</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold">2000s</div>
+                        <div>
+                            <h4 class="font-bold">Redes Inalámbricas</h4>
+                            <p class="text-sm">WiFi, redes móviles, dispositivos portátiles</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tipos de Redes Section -->
+        <section id="tipos" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">🔗 Tipos de Redes</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🏢 LAN - Red de Área Local</h3>
+                    <p class="mb-4">Red que conecta dispositivos en un área geográfica limitada como un edificio, oficina o campus.</p>
+                    
+                    <div class="bg-white dark:bg-blue-800 p-4 rounded-lg mb-4">
+                        <svg width="200" height="120" viewBox="0 0 200 120" class="mx-auto">
+                            <!-- Building -->
+                            <rect x="50" y="20" width="100" height="80" fill="#E5E7EB" stroke="#6B7280" stroke-width="2"/>
+                            <rect x="60" y="30" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="80" y="30" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="105" y="30" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="125" y="30" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="60" y="50" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="80" y="50" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="105" y="50" width="15" height="15" fill="#3B82F6"/>
+                            <rect x="125" y="50" width="15" height="15" fill="#3B82F6"/>
+                            <!-- Central Network -->
+                            <circle cx="100" cy="80" r="8" fill="#5D5CDE"/>
+                            <text x="100" y="110" text-anchor="middle" font-size="10" font-weight="bold">LAN</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Alcance: 10 metros a 1 kilómetro</li>
+                            <li>Velocidad: 10 Mbps a 10 Gbps</li>
+                            <li>Propiedad: Privada</li>
+                            <li>Topología: Estrella, bus, anillo</li>
+                        </ul>
+                        <div class="mt-3 bg-blue-100 dark:bg-blue-800 p-2 rounded">
+                            <strong>Ejemplos:</strong> Red de oficina, red doméstica, red escolar
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">🌍 WAN - Red de Área Amplia</h3>
+                    <p class="mb-4">Red que conecta dispositivos en un área geográfica muy extensa, como ciudades, países o continentes.</p>
+                    
+                    <div class="bg-white dark:bg-green-800 p-4 rounded-lg mb-4">
+                        <svg width="200" height="120" viewBox="0 0 200 120" class="mx-auto">
+                            <!-- Cities -->
+                            <circle cx="40" cy="40" r="15" fill="#10B981"/>
+                            <text x="40" y="45" text-anchor="middle" font-size="8" fill="white">NYC</text>
+                            <circle cx="160" cy="40" r="15" fill="#10B981"/>
+                            <text x="160" y="45" text-anchor="middle" font-size="8" fill="white">LA</text>
+                            <circle cx="100" cy="80" r="15" fill="#10B981"/>
+                            <text x="100" y="85" text-anchor="middle" font-size="8" fill="white">CHI</text>
+                            <!-- Connections -->
+                            <line x1="55" y1="40" x2="145" y2="40" stroke="#6B7280" stroke-width="3"/>
+                            <line x1="55" y1="50" x2="90" y2="70" stroke="#6B7280" stroke-width="3"/>
+                            <line x1="145" y1="50" x2="110" y2="70" stroke="#6B7280" stroke-width="3"/>
+                            <text x="100" y="15" text-anchor="middle" font-size="12" font-weight="bold">WAN</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Alcance: Ciudades, países, continentes</li>
+                            <li>Velocidad: 1.5 Mbps a 10 Gbps</li>
+                            <li>Propiedad: Pública/Privada</li>
+                            <li>Tecnología: Fibra óptica, satélite</li>
+                        </ul>
+                        <div class="mt-3 bg-green-100 dark:bg-green-800 p-2 rounded">
+                            <strong>Ejemplos:</strong> Internet, red bancaria nacional, red corporativa global
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 dark:bg-purple-900 p-6 rounded-lg border-l-4 border-purple-500">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-600">🏙️ MAN - Red de Área Metropolitana</h3>
+                    <p class="mb-4">Red que conecta múltiples LANs en una ciudad o área metropolitana.</p>
+                    
+                    <div class="bg-white dark:bg-purple-800 p-4 rounded-lg mb-4">
+                        <svg width="200" height="120" viewBox="0 0 200 120" class="mx-auto">
+                            <!-- City outline -->
+                            <ellipse cx="100" cy="60" rx="80" ry="40" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="5,5"/>
+                            <!-- Buildings/Areas -->
+                            <rect x="30" y="30" width="20" height="20" fill="#8B5CF6"/>
+                            <rect x="150" y="30" width="20" height="20" fill="#8B5CF6"/>
+                            <rect x="70" y="70" width="20" height="20" fill="#8B5CF6"/>
+                            <rect x="110" y="70" width="20" height="20" fill="#8B5CF6"/>
+                            <circle cx="100" cy="40" r="8" fill="#5D5CDE"/>
+                            <!-- Connections -->
+                            <line x1="50" y1="40" x2="92" y2="40" stroke="#8B5CF6" stroke-width="2"/>
+                            <line x1="108" y1="40" x2="150" y2="40" stroke="#8B5CF6" stroke-width="2"/>
+                            <line x1="100" y1="48" x2="80" y2="70" stroke="#8B5CF6" stroke-width="2"/>
+                            <line x1="100" y1="48" x2="120" y2="70" stroke="#8B5CF6" stroke-width="2"/>
+                            <text x="100" y="105" text-anchor="middle" font-size="10" font-weight="bold">MAN</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Alcance: 5 a 50 kilómetros</li>
+                            <li>Velocidad: 1.5 Mbps a 1 Gbps</li>
+                            <li>Cubre una ciudad o área metropolitana</li>
+                            <li>Tecnología: Fibra óptica, microondas</li>
+                        </ul>
+                        <div class="mt-3 bg-purple-100 dark:bg-purple-800 p-2 rounded">
+                            <strong>Ejemplos:</strong> Red municipal, TV por cable, red universitaria extendida
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 dark:bg-orange-900 p-6 rounded-lg border-l-4 border-orange-500">
+                    <h3 class="text-2xl font-bold mb-4 text-orange-600">📱 PAN - Red de Área Personal</h3>
+                    <p class="mb-4">Red que conecta dispositivos personales en un espacio muy reducido.</p>
+                    
+                    <div class="bg-white dark:bg-orange-800 p-4 rounded-lg mb-4">
+                        <svg width="200" height="120" viewBox="0 0 200 120" class="mx-auto">
+                            <!-- Person -->
+                            <circle cx="100" cy="40" r="15" fill="#F97316"/>
+                            <rect x="90" y="55" width="20" height="30" fill="#F97316"/>
+                            <!-- Devices around person -->
+                            <rect x="60" y="30" width="15" height="10" fill="#1F2937"/>
+                            <text x="67" y="48" text-anchor="middle" font-size="6">Phone</text>
+                            <rect x="125" y="30" width="15" height="10" fill="#1F2937"/>
+                            <text x="132" y="48" text-anchor="middle" font-size="6">Watch</text>
+                            <rect x="70" y="70" width="20" height="12" fill="#1F2937"/>
+                            <text x="80" y="88" text-anchor="middle" font-size="6">Tablet</text>
+                            <rect x="110" y="70" width="20" height="12" fill="#1F2937"/>
+                            <text x="120" y="88" text-anchor="middle" font-size="6">Laptop</text>
+                            <!-- Bluetooth connections -->
+                            <path d="M 75,35 Q 90,45 100,40" stroke="#F97316" stroke-width="2" fill="none" stroke-dasharray="2,2"/>
+                            <path d="M 125,35 Q 110,45 100,40" stroke="#F97316" stroke-width="2" fill="none" stroke-dasharray="2,2"/>
+                            <path d="M 80,70 Q 90,60 100,55" stroke="#F97316" stroke-width="2" fill="none" stroke-dasharray="2,2"/>
+                            <path d="M 120,70 Q 110,60 100,55" stroke="#F97316" stroke-width="2" fill="none" stroke-dasharray="2,2"/>
+                            <text x="100" y="105" text-anchor="middle" font-size="10" font-weight="bold">PAN</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Alcance: 1 a 10 metros</li>
+                            <li>Tecnología: Bluetooth, infrarrojos</li>
+                            <li>Conecta dispositivos personales</li>
+                            <li>Bajo consumo de energía</li>
+                        </ul>
+                        <div class="mt-3 bg-orange-100 dark:bg-orange-800 p-2 rounded">
+                            <strong>Ejemplos:</strong> Smartphone + smartwatch, laptop + mouse Bluetooth
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">📊 Comparación de Tipos de Redes</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="p-3 text-left">Tipo</th>
+                                <th class="p-3 text-left">Alcance</th>
+                                <th class="p-3 text-left">Velocidad</th>
+                                <th class="p-3 text-left">Tecnología</th>
+                                <th class="p-3 text-left">Ejemplo</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white dark:bg-gray-800">
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-orange-600">PAN</td>
+                                <td class="p-3">1-10 metros</td>
+                                <td class="p-3">1-3 Mbps</td>
+                                <td class="p-3">Bluetooth, IR</td>
+                                <td class="p-3">Smartphone + auriculares</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-blue-600">LAN</td>
+                                <td class="p-3">10m-1km</td>
+                                <td class="p-3">10Mbps-10Gbps</td>
+                                <td class="p-3">Ethernet, WiFi</td>
+                                <td class="p-3">Red de oficina</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-purple-600">MAN</td>
+                                <td class="p-3">5-50 km</td>
+                                <td class="p-3">1.5Mbps-1Gbps</td>
+                                <td class="p-3">Fibra óptica</td>
+                                <td class="p-3">Red municipal</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-green-600">WAN</td>
+                                <td class="p-3">Global</td>
+                                <td class="p-3">1.5Mbps-10Gbps</td>
+                                <td class="p-3">Satélite, fibra</td>
+                                <td class="p-3">Internet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modelos Section -->
+        <section id="modelos" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">📋 Modelos de Referencia</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Modelo OSI -->
+                <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🏗️ Modelo OSI (Open Systems Interconnection)</h3>
+                    <p class="mb-4">Modelo conceptual que estandariza las funciones de comunicación en 7 capas.</p>
+                    
+                    <div class="space-y-2 mb-4">
+                        <div class="bg-red-500 text-white p-3 rounded layer-animation" style="animation-delay: 0s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">7. Aplicación</span>
+                                <span class="text-sm">HTTP, FTP, SMTP</span>
+                            </div>
+                        </div>
+                        <div class="bg-orange-500 text-white p-3 rounded layer-animation" style="animation-delay: 0.5s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">6. Presentación</span>
+                                <span class="text-sm">SSL, TLS, Cifrado</span>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-500 text-white p-3 rounded layer-animation" style="animation-delay: 1s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">5. Sesión</span>
+                                <span class="text-sm">NetBIOS, RPC</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-500 text-white p-3 rounded layer-animation" style="animation-delay: 1.5s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">4. Transporte</span>
+                                <span class="text-sm">TCP, UDP</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-500 text-white p-3 rounded layer-animation" style="animation-delay: 2s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">3. Red</span>
+                                <span class="text-sm">IP, ICMP, ARP</span>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-500 text-white p-3 rounded layer-animation" style="animation-delay: 2.5s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">2. Enlace de Datos</span>
+                                <span class="text-sm">Ethernet, WiFi</span>
+                            </div>
+                        </div>
+                        <div class="bg-purple-500 text-white p-3 rounded layer-animation" style="animation-delay: 3s;">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">1. Física</span>
+                                <span class="text-sm">Cables, señales</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-100 dark:bg-blue-800 p-4 rounded">
+                        <h4 class="font-bold mb-2">Funciones por Capa:</h4>
+                        <ul class="text-sm space-y-1">
+                            <li><strong>Aplicación:</strong> Interfaz con el usuario</li>
+                            <li><strong>Presentación:</strong> Formato y cifrado</li>
+                            <li><strong>Sesión:</strong> Gestión de sesiones</li>
+                            <li><strong>Transporte:</strong> Confiabilidad extremo a extremo</li>
+                            <li><strong>Red:</strong> Enrutamiento</li>
+                            <li><strong>Enlace:</strong> Control de errores y flujo</li>
+                            <li><strong>Física:</strong> Transmisión de bits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Modelo TCP/IP -->
+                <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">🌐 Modelo TCP/IP (Internet Protocol Suite)</h3>
+                    <p class="mb-4">Modelo práctico usado en Internet, con 4 capas principales.</p>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="bg-red-500 text-white p-4 rounded">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">4. Aplicación</span>
+                                <span class="text-sm">HTTP, FTP, SMTP, DNS</span>
+                            </div>
+                            <p class="text-xs mt-1">Combina capas 5, 6, 7 del OSI</p>
+                        </div>
+                        <div class="bg-green-500 text-white p-4 rounded">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">3. Transporte</span>
+                                <span class="text-sm">TCP, UDP</span>
+                            </div>
+                            <p class="text-xs mt-1">Equivale a capa 4 del OSI</p>
+                        </div>
+                        <div class="bg-blue-500 text-white p-4 rounded">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">2. Internet</span>
+                                <span class="text-sm">IP, ICMP, ARP</span>
+                            </div>
+                            <p class="text-xs mt-1">Equivale a capa 3 del OSI</p>
+                        </div>
+                        <div class="bg-purple-500 text-white p-4 rounded">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">1. Acceso a Red</span>
+                                <span class="text-sm">Ethernet, WiFi, PPP</span>
+                            </div>
+                            <p class="text-xs mt-1">Combina capas 1 y 2 del OSI</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-100 dark:bg-green-800 p-4 rounded">
+                        <h4 class="font-bold mb-2">Ventajas del TCP/IP:</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• Modelo más simple y práctico</li>
+                            <li>• Estándar de facto de Internet</li>
+                            <li>• Mayor flexibilidad</li>
+                            <li>• Implementación más directa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparación -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4">⚖️ Comparación OSI vs TCP/IP</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-3 text-blue-600">Modelo OSI</h4>
+                        <div class="space-y-2">
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <strong>Ventajas:</strong>
+                                <ul class="text-sm list-disc list-inside mt-1">
+                                    <li>Modelo teórico completo</li>
+                                    <li>Separación clara de funciones</li>
+                                    <li>Estándar internacional</li>
+                                    <li>Facilita el aprendizaje</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <strong>Desventajas:</strong>
+                                <ul class="text-sm list-disc list-inside mt-1">
+                                    <li>Complejidad innecesaria</li>
+                                    <li>Implementación limitada</li>
+                                    <li>Redundancia entre capas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-3 text-green-600">Modelo TCP/IP</h4>
+                        <div class="space-y-2">
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <strong>Ventajas:</strong>
+                                <ul class="text-sm list-disc list-inside mt-1">
+                                    <li>Implementación real y funcional</li>
+                                    <li>Base de Internet</li>
+                                    <li>Simplicidad práctica</li>
+                                    <li>Protocolo robusto</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white dark:bg-gray-800 p-3 rounded">
+                                <strong>Desventajas:</strong>
+                                <ul class="text-sm list-disc list-inside mt-1">
+                                    <li>Menos granularidad</li>
+                                    <li>Mezcla de funciones</li>
+                                    <li>Dependiente de protocolos específicos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proceso de Comunicación -->
+            <div class="bg-purple-50 dark:bg-purple-900 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4 text-purple-600">📡 Proceso de Comunicación en Capas</h3>
+                <div class="bg-white dark:bg-purple-800 p-4 rounded-lg">
+                    <svg width="400" height="300" viewBox="0 0 400 300" class="mx-auto">
+                        <!-- Sender Side -->
+                        <text x="50" y="20" text-anchor="middle" font-size="14" font-weight="bold">Emisor</text>
+                        <rect x="10" y="30" width="80" height="30" fill="#EF4444" rx="5"/>
+                        <text x="50" y="50" text-anchor="middle" font-size="10" fill="white">Aplicación</text>
+                        <rect x="10" y="70" width="80" height="30" fill="#F97316" rx="5"/>
+                        <text x="50" y="90" text-anchor="middle" font-size="10" fill="white">Transporte</text>
+                        <rect x="10" y="110" width="80" height="30" fill="#EAB308" rx="5"/>
+                        <text x="50" y="130" text-anchor="middle" font-size="10" fill="white">Red</text>
+                        <rect x="10" y="150" width="80" height="30" fill="#22C55E" rx="5"/>
+                        <text x="50" y="170" text-anchor="middle" font-size="10" fill="white">Enlace</text>
+                        <rect x="10" y="190" width="80" height="30" fill="#3B82F6" rx="5"/>
+                        <text x="50" y="210" text-anchor="middle" font-size="10" fill="white">Física</text>
+
+                        <!-- Receiver Side -->
+                        <text x="350" y="20" text-anchor="middle" font-size="14" font-weight="bold">Receptor</text>
+                        <rect x="310" y="30" width="80" height="30" fill="#EF4444" rx="5"/>
+                        <text x="350" y="50" text-anchor="middle" font-size="10" fill="white">Aplicación</text>
+                        <rect x="310" y="70" width="80" height="30" fill="#F97316" rx="5"/>
+                        <text x="350" y="90" text-anchor="middle" font-size="10" fill="white">Transporte</text>
+                        <rect x="310" y="110" width="80" height="30" fill="#EAB308" rx="5"/>
+                        <text x="350" y="130" text-anchor="middle" font-size="10" fill="white">Red</text>
+                        <rect x="310" y="150" width="80" height="30" fill="#22C55E" rx="5"/>
+                        <text x="350" y="170" text-anchor="middle" font-size="10" fill="white">Enlace</text>
+                        <rect x="310" y="190" width="80" height="30" fill="#3B82F6" rx="5"/>
+                        <text x="350" y="210" text-anchor="middle" font-size="10" fill="white">Física</text>
+
+                        <!-- Data Flow -->
+                        <path d="M 90,45 Q 150,45 150,100 Q 150,155 90,205" stroke="#6B7280" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+                        <path d="M 200,205 L 310,205" stroke="#6B7280" stroke-width="3" marker-end="url(#arrowhead)"/>
+                        <path d="M 310,45 Q 250,45 250,100 Q 250,155 310,205" stroke="#10B981" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+
+                        <!-- Medium -->
+                        <rect x="150" y="190" width="100" height="30" fill="#6B7280" rx="5"/>
+                        <text x="200" y="210" text-anchor="middle" font-size="10" fill="white">Medio Físico</text>
+
+                        <!-- Arrows -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+                            </marker>
+                        </defs>
+
+                        <!-- Labels -->
+                        <text x="120" y="140" font-size="10" fill="#EF4444">Encapsulación</text>
+                        <text x="280" y="140" font-size="10" fill="#10B981">Desencapsulación</text>
+                    </svg>
+                </div>
+                <div class="mt-4 text-sm">
+                    <p><strong>Encapsulación:</strong> Cada capa añade su propia cabecera a los datos.</p>
+                    <p><strong>Desencapsulación:</strong> Cada capa remueve su cabecera y procesa los datos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topologías Section -->
+        <section id="topologias" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">🕸️ Topologías de Red</h2>
+            
+            <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white p-6 rounded-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4">¿Qué es una Topología de Red?</h3>
+                <p class="text-lg">La topología de red es la disposición física o lógica de los dispositivos y conexiones en una red de computadoras.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Topología Estrella -->
+                <div class="bg-yellow-50 dark:bg-yellow-900 p-6 rounded-lg border-l-4 border-yellow-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-yellow-600">⭐ Topología Estrella</h3>
+                    
+                    <div class="bg-white dark:bg-yellow-800 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Central Hub -->
+                            <circle cx="75" cy="60" r="15" fill="#EAB308" stroke="#D97706" stroke-width="2"/>
+                            <text x="75" y="65" text-anchor="middle" font-size="8" fill="white" font-weight="bold">HUB</text>
+                            
+                            <!-- Connected Devices -->
+                            <circle cx="30" cy="30" r="8" fill="#10B981"/>
+                            <circle cx="120" cy="30" r="8" fill="#10B981"/>
+                            <circle cx="30" cy="90" r="8" fill="#10B981"/>
+                            <circle cx="120" cy="90" r="8" fill="#10B981"/>
+                            <circle cx="75" cy="15" r="8" fill="#10B981"/>
+                            <circle cx="75" cy="105" r="8" fill="#10B981"/>
+                            
+                            <!-- Connection Lines -->
+                            <line x1="60" y1="60" x2="38" y2="38" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="90" y1="60" x2="112" y2="38" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="60" y1="60" x2="38" y2="82" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="90" y1="60" x2="112" y2="82" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="75" y1="45" x2="75" y2="23" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="75" y1="75" x2="75" y2="97" stroke="#6B7280" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Todos los dispositivos conectados a un hub central</li>
+                            <li>Comunicación a través del nodo central</li>
+                            <li>Fácil instalación y mantenimiento</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Fácil detección de fallas</li>
+                                    <li>Agregar/quitar dispositivos simple</li>
+                                    <li>Fallos aislados</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Dependencia del hub central</li>
+                                    <li>Mayor costo en cableado</li>
+                                    <li>Rendimiento limitado del hub</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topología Bus -->
+                <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg border-l-4 border-blue-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-blue-600">🚌 Topología Bus</h3>
+                    
+                    <div class="bg-white dark:bg-blue-800 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Main Bus Line -->
+                            <line x1="20" y1="60" x2="130" y2="60" stroke="#3B82F6" stroke-width="4"/>
+                            
+                            <!-- Devices -->
+                            <circle cx="30" cy="40" r="8" fill="#10B981"/>
+                            <circle cx="50" cy="40" r="8" fill="#10B981"/>
+                            <circle cx="70" cy="40" r="8" fill="#10B981"/>
+                            <circle cx="90" cy="40" r="8" fill="#10B981"/>
+                            <circle cx="110" cy="40" r="8" fill="#10B981"/>
+                            
+                            <!-- Connection Lines to Bus -->
+                            <line x1="30" y1="48" x2="30" y2="60" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="50" y1="48" x2="50" y2="60" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="70" y1="48" x2="70" y2="60" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="90" y1="48" x2="90" y2="60" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="110" y1="48" x2="110" y2="60" stroke="#6B7280" stroke-width="2"/>
+                            
+                            <!-- Terminators -->
+                            <rect x="15" y="55" width="10" height="10" fill="#EF4444"/>
+                            <rect x="125" y="55" width="10" height="10" fill="#EF4444"/>
+                            <text x="75" y="85" text-anchor="middle" font-size="10" font-weight="bold">Cable Backbone</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Todos los dispositivos en un cable común</li>
+                            <li>Datos viajan en ambas direcciones</li>
+                            <li>Terminadores en los extremos</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Económica</li>
+                                    <li>Fácil instalación</li>
+                                    <li>Poco cableado</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Difícil detectar fallas</li>
+                                    <li>Una falla afecta toda la red</li>
+                                    <li>Rendimiento degrada con más dispositivos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topología Anillo -->
+                <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg border-l-4 border-green-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-green-600">🔄 Topología Anillo</h3>
+                    
+                    <div class="bg-white dark:bg-green-800 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Ring -->
+                            <circle cx="75" cy="60" r="35" fill="none" stroke="#22C55E" stroke-width="3"/>
+                            
+                            <!-- Devices -->
+                            <circle cx="75" cy="25" r="8" fill="#10B981"/>
+                            <circle cx="105" cy="45" r="8" fill="#10B981"/>
+                            <circle cx="105" cy="75" r="8" fill="#10B981"/>
+                            <circle cx="75" cy="95" r="8" fill="#10B981"/>
+                            <circle cx="45" cy="75" r="8" fill="#10B981"/>
+                            <circle cx="45" cy="45" r="8" fill="#10B981"/>
+                            
+                            <!-- Direction Arrows -->
+                            <path d="M 85,30 Q 90,30 95,35" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            <path d="M 100,55 Q 100,60 95,65" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            <path d="M 95,85 Q 90,90 85,90" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            <path d="M 65,90 Q 60,90 55,85" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            <path d="M 50,65 Q 50,60 55,55" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            <path d="M 55,35 Q 60,30 65,30" stroke="#EF4444" stroke-width="2" fill="none" marker-end="url(#arrowhead2)"/>
+                            
+                            <defs>
+                                <marker id="arrowhead2" markerWidth="6" markerHeight="4" refX="0" refY="2" orient="auto">
+                                    <polygon points="0 0, 6 2, 0 4" fill="#EF4444"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Dispositivos conectados en círculo cerrado</li>
+                            <li>Datos viajan en una dirección</li>
+                            <li>Cada nodo regenera la señal</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>No hay colisiones</li>
+                                    <li>Rendimiento predecible</li>
+                                    <li>Igual acceso para todos</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Una falla rompe el anillo</li>
+                                    <li>Difícil agregar/quitar nodos</li>
+                                    <li>Latencia variable</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topología Malla -->
+                <div class="bg-purple-50 dark:bg-purple-900 p-6 rounded-lg border-l-4 border-purple-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-purple-600">🕷️ Topología Malla</h3>
+                    
+                    <div class="bg-white dark:bg-purple-800 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Devices -->
+                            <circle cx="30" cy="30" r="8" fill="#8B5CF6"/>
+                            <circle cx="120" cy="30" r="8" fill="#8B5CF6"/>
+                            <circle cx="30" cy="90" r="8" fill="#8B5CF6"/>
+                            <circle cx="120" cy="90" r="8" fill="#8B5CF6"/>
+                            <circle cx="75" cy="60" r="8" fill="#8B5CF6"/>
+                            
+                            <!-- Full Mesh Connections -->
+                            <line x1="30" y1="30" x2="120" y2="30" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="30" y1="30" x2="30" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="30" y1="30" x2="120" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="30" y1="30" x2="75" y2="60" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="120" y1="30" x2="30" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="120" y1="30" x2="120" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="120" y1="30" x2="75" y2="60" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="30" y1="90" x2="120" y2="90" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="30" y1="90" x2="75" y2="60" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="120" y1="90" x2="75" y2="60" stroke="#6B7280" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Cada dispositivo conectado a todos</li>
+                            <li>Múltiples rutas de comunicación</li>
+                            <li>Máxima redundancia</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Alta confiabilidad</li>
+                                    <li>Tolerancia a fallas</li>
+                                    <li>Múltiples rutas</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Muy costosa</li>
+                                    <li>Compleja instalación</li>
+                                    <li>Mucho cableado</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topología Árbol -->
+                <div class="bg-orange-50 dark:bg-orange-900 p-6 rounded-lg border-l-4 border-orange-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-orange-600">🌳 Topología Árbol</h3>
+                    
+                    <div class="bg-white dark:bg-orange-800 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Root -->
+                            <circle cx="75" cy="20" r="8" fill="#F97316"/>
+                            
+                            <!-- Second Level -->
+                            <circle cx="50" cy="50" r="6" fill="#FB923C"/>
+                            <circle cx="100" cy="50" r="6" fill="#FB923C"/>
+                            
+                            <!-- Third Level -->
+                            <circle cx="30" cy="80" r="5" fill="#FED7AA"/>
+                            <circle cx="50" cy="80" r="5" fill="#FED7AA"/>
+                            <circle cx="70" cy="80" r="5" fill="#FED7AA"/>
+                            <circle cx="100" cy="80" r="5" fill="#FED7AA"/>
+                            <circle cx="120" cy="80" r="5" fill="#FED7AA"/>
+                            
+                            <!-- Connections -->
+                            <line x1="75" y1="28" x2="50" y2="42" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="75" y1="28" x2="100" y2="42" stroke="#6B7280" stroke-width="2"/>
+                            <line x1="50" y1="56" x2="30" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="50" y1="56" x2="50" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="50" y1="56" x2="70" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="100" y1="56" x2="100" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                            <line x1="100" y1="56" x2="120" y2="75" stroke="#6B7280" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Estructura jerárquica</li>
+                            <li>Combinación de estrella y bus</li>
+                            <li>Nodos padre e hijos</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Escalable</li>
+                                    <li>Gestión jerárquica</li>
+                                    <li>Fallas aisladas por rama</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Dependencia del nodo raíz</li>
+                                    <li>Longitud limitada del backbone</li>
+                                    <li>Compleja configuración</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Topología Híbrida -->
+                <div class="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border-l-4 border-gray-500 topology-diagram">
+                    <h3 class="text-xl font-bold mb-3 text-gray-600">🔀 Topología Híbrida</h3>
+                    
+                    <div class="bg-white dark:bg-gray-700 p-4 rounded-lg mb-4">
+                        <svg width="150" height="120" viewBox="0 0 150 120" class="mx-auto">
+                            <!-- Star Section -->
+                            <circle cx="40" cy="40" r="8" fill="#6B7280"/>
+                            <circle cx="20" cy="20" r="4" fill="#10B981"/>
+                            <circle cx="20" cy="60" r="4" fill="#10B981"/>
+                            <circle cx="60" cy="30" r="4" fill="#10B981"/>
+                            <line x1="32" y1="40" x2="24" y2="24" stroke="#6B7280" stroke-width="1"/>
+                            <line x1="32" y1="40" x2="24" y2="56" stroke="#6B7280" stroke-width="1"/>
+                            <line x1="48" y1="40" x2="56" y2="34" stroke="#6B7280" stroke-width="1"/>
+                            
+                            <!-- Ring Section -->
+                            <circle cx="110" cy="70" r="15" fill="none" stroke="#3B82F6" stroke-width="2"/>
+                            <circle cx="110" cy="55" r="3" fill="#3B82F6"/>
+                            <circle cx="125" cy="70" r="3" fill="#3B82F6"/>
+                            <circle cx="110" cy="85" r="3" fill="#3B82F6"/>
+                            <circle cx="95" cy="70" r="3" fill="#3B82F6"/>
+                            
+                            <!-- Connection between topologies -->
+                            <line x1="60" y1="50" x2="90" y2="65" stroke="#EF4444" stroke-width="3"/>
+                            
+                            <text x="75" y="110" text-anchor="middle" font-size="8" font-weight="bold">Híbrida</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>Combinación de dos o más topologías</li>
+                            <li>Diseño personalizado según necesidades</li>
+                            <li>Complejidad variable</li>
+                        </ul>
+                        <div class="mt-3">
+                            <div class="bg-green-100 dark:bg-green-800 p-2 rounded mb-2">
+                                <strong class="text-green-700 dark:text-green-300">Ventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Flexibilidad máxima</li>
+                                    <li>Optimizada para necesidades específicas</li>
+                                    <li>Combina beneficios</li>
+                                </ul>
+                            </div>
+                            <div class="bg-red-100 dark:bg-red-800 p-2 rounded">
+                                <strong class="text-red-700 dark:text-red-300">Desventajas:</strong>
+                                <ul class="text-xs list-disc list-inside">
+                                    <li>Compleja de diseñar</li>
+                                    <li>Costosa de implementar</li>
+                                    <li>Mantenimiento complejo</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla de Comparación -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">📊 Comparación de Topologías</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="p-3 text-left">Topología</th>
+                                <th class="p-3 text-left">Costo</th>
+                                <th class="p-3 text-left">Confiabilidad</th>
+                                <th class="p-3 text-left">Escalabilidad</th>
+                                <th class="p-3 text-left">Uso Típico</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white dark:bg-gray-800">
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-yellow-600">Estrella</td>
+                                <td class="p-3">Medio</td>
+                                <td class="p-3">Alta</td>
+                                <td class="p-3">Buena</td>
+                                <td class="p-3">Oficinas pequeñas</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-blue-600">Bus</td>
+                                <td class="p-3">Bajo</td>
+                                <td class="p-3">Baja</td>
+                                <td class="p-3">Limitada</td>
+                                <td class="p-3">Redes temporales</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-green-600">Anillo</td>
+                                <td class="p-3">Medio</td>
+                                <td class="p-3">Media</td>
+                                <td class="p-3">Media</td>
+                                <td class="p-3">Redes industriales</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-purple-600">Malla</td>
+                                <td class="p-3">Alto</td>
+                                <td class="p-3">Muy Alta</td>
+                                <td class="p-3">Limitada</td>
+                                <td class="p-3">Sistemas críticos</td>
+                            </tr>
+                            <tr class="border-b dark:border-gray-600">
+                                <td class="p-3 font-medium text-orange-600">Árbol</td>
+                                <td class="p-3">Medio-Alto</td>
+                                <td class="p-3">Media</td>
+                                <td class="p-3">Muy Buena</td>
+                                <td class="p-3">Redes corporativas</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-gray-600">Híbrida</td>
+                                <td class="p-3">Variable</td>
+                                <td class="p-3">Variable</td>
+                                <td class="p-3">Excelente</td>
+                                <td class="p-3">Redes complejas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protocolo IP Section -->
+        <section id="ip" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">🔢 Protocolo IP</h2>
+            
+            <div class="bg-gradient-to-r from-green-600 to-blue-600 text-white p-6 rounded-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4">¿Qué es el Protocolo IP?</h3>
+                <p class="text-lg">El Protocolo de Internet (IP) es el protocolo de comunicación principal que permite el enrutamiento de paquetes de datos entre redes de computadoras.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- IPv4 -->
+                <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🔵 IPv4 (Internet Protocol version 4)</h3>
+                    
+                    <div class="bg-white dark:bg-blue-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-2">Formato de Dirección IPv4:</h4>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded font-mono text-center text-lg">
+                            192.168.1.100
+                        </div>
+                        <p class="text-sm mt-2">4 octetos separados por puntos (0-255 cada uno)</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>32 bits de longitud</li>
+                            <li>~4.3 mil millones de direcciones</li>
+                            <li>Formato decimal con puntos</li>
+                            <li>Estándar actual dominante</li>
+                        </ul>
+                        
+                        <div><strong>Clases de Redes IPv4:</strong></div>
+                        <div class="space-y-2">
+                            <div class="bg-red-100 dark:bg-red-900 p-2 rounded">
+                                <strong>Clase A:</strong> 1.0.0.0 - 126.255.255.255<br>
+                                <span class="text-sm">Redes muy grandes (16.7M hosts)</span>
+                            </div>
+                            <div class="bg-yellow-100 dark:bg-yellow-900 p-2 rounded">
+                                <strong>Clase B:</strong> 128.0.0.0 - 191.255.255.255<br>
+                                <span class="text-sm">Redes medianas (65K hosts)</span>
+                            </div>
+                            <div class="bg-green-100 dark:bg-green-900 p-2 rounded">
+                                <strong>Clase C:</strong> 192.0.0.0 - 223.255.255.255<br>
+                                <span class="text-sm">Redes pequeñas (254 hosts)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IPv6 -->
+                <div class="bg-purple-50 dark:bg-purple-900 p-6 rounded-lg border-l-4 border-purple-500">
+                    <h3 class="text-2xl font-bold mb-4 text-purple-600">🟣 IPv6 (Internet Protocol version 6)</h3>
+                    
+                    <div class="bg-white dark:bg-purple-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-2">Formato de Dirección IPv6:</h4>
+                        <div class="bg-gray-100 dark:bg-gray-700 p-3 rounded font-mono text-center text-sm">
+                            2001:0db8:85a3:0000:0000:8a2e:0370:7334
+                        </div>
+                        <p class="text-sm mt-2">8 grupos de 4 dígitos hexadecimales</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div><strong>Características:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1">
+                            <li>128 bits de longitud</li>
+                            <li>340 undecillones de direcciones</li>
+                            <li>Formato hexadecimal con dos puntos</li>
+                            <li>Sucesor de IPv4</li>
+                        </ul>
+                        
+                        <div><strong>Ventajas sobre IPv4:</strong></div>
+                        <div class="space-y-2">
+                            <div class="bg-green-100 dark:bg-green-900 p-2 rounded">
+                                <strong>Espacio de direcciones:</strong><br>
+                                <span class="text-sm">Prácticamente ilimitado</span>
+                            </div>
+                            <div class="bg-blue-100 dark:bg-blue-900 p-2 rounded">
+                                <strong>Seguridad:</strong><br>
+                                <span class="text-sm">IPSec integrado</span>
+                            </div>
+                            <div class="bg-purple-100 dark:bg-purple-900 p-2 rounded">
+                                <strong>Movilidad:</strong><br>
+                                <span class="text-sm">Mejor soporte para dispositivos móviles</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipos de Direcciones IP -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4">🏷️ Tipos de Direcciones IP</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Públicas vs Privadas -->
+                    <div>
+                        <h4 class="font-bold mb-3 text-green-600">🌐 Direcciones Públicas vs Privadas</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                                <h5 class="font-bold text-blue-600 mb-2">📡 Direcciones Públicas</h5>
+                                <ul class="text-sm list-disc list-inside space-y-1">
+                                    <li>Únicas globalmente</li>
+                                    <li>Enrutables en Internet</li>
+                                    <li>Asignadas por ISP</li>
+                                    <li>Pueden ser estáticas o dinámicas</li>
+                                </ul>
+                                <div class="mt-2 bg-blue-100 dark:bg-blue-900 p-2 rounded text-xs">
+                                    <strong>Ejemplo:</strong> 203.113.25.142
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                                <h5 class="font-bold text-orange-600 mb-2">🏠 Direcciones Privadas</h5>
+                                <ul class="text-sm list-disc list-inside space-y-1">
+                                    <li>Solo válidas en redes locales</li>
+                                    <li>No enrutables en Internet</li>
+                                    <li>Reutilizables en diferentes redes</li>
+                                    <li>Requieren NAT para Internet</li>
+                                </ul>
+                                <div class="mt-2 bg-orange-100 dark:bg-orange-900 p-2 rounded text-xs">
+                                    <strong>Rangos:</strong><br>
+                                    10.0.0.0 - 10.255.255.255<br>
+                                    172.16.0.0 - 172.31.255.255<br>
+                                    192.168.0.0 - 192.168.255.255
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Estáticas vs Dinámicas -->
+                    <div>
+                        <h4 class="font-bold mb-3 text-purple-600">⚡ Direcciones Estáticas vs Dinámicas</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                                <h5 class="font-bold text-green-600 mb-2">📌 Direcciones Estáticas</h5>
+                                <ul class="text-sm list-disc list-inside space-y-1">
+                                    <li>Configuración manual</li>
+                                    <li>No cambian</li>
+                                    <li>Ideales para servidores</li>
+                                    <li>Requieren gestión manual</li>
+                                </ul>
+                                <div class="mt-2 bg-green-100 dark:bg-green-900 p-2 rounded text-xs">
+                                    <strong>Uso:</strong> Servidores web, FTP, DNS
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                                <h5 class="font-bold text-blue-600 mb-2">🔄 Direcciones Dinámicas</h5>
+                                <ul class="text-sm list-disc list-inside space-y-1">
+                                    <li>Asignación automática (DHCP)</li>
+                                    <li>Pueden cambiar</li>
+                                    <li>Facilitan la gestión</li>
+                                    <li>Eficiente uso de IPs</li>
+                                </ul>
+                                <div class="mt-2 bg-blue-100 dark:bg-blue-900 p-2 rounded text-xs">
+                                    <strong>Uso:</strong> Computadoras cliente, dispositivos móviles
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DHCP -->
+            <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 text-blue-600">🔄 DHCP (Dynamic Host Configuration Protocol)</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <p class="mb-4">DHCP es un protocolo que asigna automáticamente direcciones IP y otros parámetros de red a dispositivos cliente.</p>
+                        
+                        <div><strong>Información que proporciona DHCP:</strong></div>
+                        <ul class="list-disc list-inside text-sm space-y-1 mt-2">
+                            <li>Dirección IP</li>
+                            <li>Máscara de subred</li>
+                            <li>Puerta de enlace predeterminada</li>
+                            <li>Servidores DNS</li>
+                            <li>Tiempo de concesión (lease)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-blue-800 p-4 rounded">
+                        <h4 class="font-bold mb-3">Proceso DHCP (DORA):</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">D</div>
+                                <span class="text-sm"><strong>Discover:</strong> Cliente busca servidor DHCP</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">O</div>
+                                <span class="text-sm"><strong>Offer:</strong> Servidor ofrece configuración</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">R</div>
+                                <span class="text-sm"><strong>Request:</strong> Cliente solicita la configuración</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-sm">A</div>
+                                <span class="text-sm"><strong>Acknowledge:</strong> Servidor confirma asignación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subneteo -->
+            <div class="bg-yellow-50 dark:bg-yellow-900 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4 text-yellow-800 dark:text-yellow-200">🔗 Conceptos de Subneteo</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-3">Máscara de Subred</h4>
+                        <p class="text-sm mb-3">Define qué parte de la IP es red y qué parte es host.</p>
+                        
+                        <div class="bg-white dark:bg-yellow-800 p-3 rounded mb-3">
+                            <div class="font-mono text-sm space-y-1">
+                                <div><strong>IP:</strong> 192.168.1.100</div>
+                                <div><strong>Máscara:</strong> 255.255.255.0</div>
+                                <div><strong>Red:</strong> 192.168.1.0</div>
+                                <div><strong>Host:</strong> 100</div>
+                            </div>
+                        </div>
+                        
+                        <div><strong>Máscaras comunes:</strong></div>
+                        <ul class="text-sm list-disc list-inside mt-2">
+                            <li>/24 = 255.255.255.0 (254 hosts)</li>
+                            <li>/16 = 255.255.0.0 (65,534 hosts)</li>
+                            <li>/8 = 255.0.0.0 (16,777,214 hosts)</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-3">Puerta de Enlace (Gateway)</h4>
+                        <p class="text-sm mb-3">Dispositivo que conecta una red local con otras redes o Internet.</p>
+                        
+                        <div class="bg-white dark:bg-yellow-800 p-3 rounded">
+                            <svg width="200" height="100" viewBox="0 0 200 100" class="mx-auto">
+                                <!-- LAN -->
+                                <rect x="10" y="20" width="60" height="60" fill="#10B981" rx="5"/>
+                                <text x="40" y="45" text-anchor="middle" font-size="10" fill="white" font-weight="bold">LAN</text>
+                                <text x="40" y="55" text-anchor="middle" font-size="8" fill="white">192.168.1.0/24</text>
+                                
+                                <!-- Gateway -->
+                                <rect x="90" y="35" width="30" height="30" fill="#F59E0B" rx="3"/>
+                                <text x="105" y="52" text-anchor="middle" font-size="8" fill="white" font-weight="bold">GW</text>
+                                
+                                <!-- Internet -->
+                                <circle cx="160" cy="50" r="25" fill="#3B82F6"/>
+                                <text x="160" y="55" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Internet</text>
+                                
+                                <!-- Connections -->
+                                <line x1="70" y1="50" x2="90" y2="50" stroke="#6B7280" stroke-width="2"/>
+                                <line x1="120" y1="50" x2="135" y2="50" stroke="#6B7280" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="mt-3 text-sm">
+                            <strong>Función:</strong> Enruta paquetes entre diferentes redes
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Configuración Section -->
+        <section id="configuracion" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">⚙️ Configuración de Redes</h2>
+            
+            <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white p-6 rounded-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4">Configuración de Direcciones IP</h3>
+                <p class="text-lg">Aprende cómo configurar manualmente las direcciones IP en diferentes sistemas operativos y cómo diagnosticar problemas de conectividad.</p>
+            </div>
+
+            <!-- Configuración en Windows -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-600">🪟 Configuración en Windows</h3>
+                    
+                    <div class="bg-white dark:bg-blue-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-3">Método Gráfico (GUI):</h4>
+                        <ol class="list-decimal list-inside text-sm space-y-2">
+                            <li>Panel de Control → Redes e Internet</li>
+                            <li>Centro de redes y recursos compartidos</li>
+                            <li>Cambiar configuración del adaptador</li>
+                            <li>Clic derecho en la conexión → Propiedades</li>
+                            <li>Seleccionar "Protocolo de Internet versión 4 (TCP/IPv4)"</li>
+                            <li>Clic en Propiedades</li>
+                            <li>Seleccionar "Usar la siguiente dirección IP"</li>
+                            <li>Introducir los valores requeridos</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-gray-100 dark:bg-blue-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-3">Método por Línea de Comandos:</h4>
+                        <div class="bg-black text-green-400 p-3 rounded font-mono text-sm">
+                            <div class="mb-2"># Configurar IP estática</div>
+                            <div>netsh interface ip set address "Ethernet" static 192.168.1.100 255.255.255.0 192.168.1.1</div>
+                            <div class="mt-2 mb-2"># Configurar DNS</div>
+                            <div>netsh interface ip set dns "Ethernet" static 8.8.8.8</div>
+                            <div class="mt-2 mb-2"># Ver configuración</div>
+                            <div>ipconfig /all</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-blue-100 dark:bg-blue-800 p-3 rounded">
+                        <h5 class="font-bold mb-2">Comandos útiles de diagnóstico:</h5>
+                        <ul class="text-sm space-y-1 font-mono">
+                            <li><strong>ipconfig</strong> - Ver configuración básica</li>
+                            <li><strong>ipconfig /all</strong> - Ver configuración detallada</li>
+                            <li><strong>ping 8.8.8.8</strong> - Probar conectividad</li>
+                            <li><strong>nslookup google.com</strong> - Probar DNS</li>
+                            <li><strong>tracert google.com</strong> - Rastrear ruta</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Configuración en Linux -->
+                <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg border-l-4 border-green-500">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">🐧 Configuración en Linux</h3>
+                    
+                    <div class="bg-white dark:bg-green-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-3">Método Temporal (se pierde al reiniciar):</h4>
+                        <div class="bg-black text-green-400 p-3 rounded font-mono text-sm">
+                            <div class="mb-2"># Configurar IP</div>
+                            <div>sudo ifconfig eth0 192.168.1.100 netmask 255.255.255.0</div>
+                            <div class="mt-2 mb-2"># Configurar gateway</div>
+                            <div>sudo route add default gw 192.168.1.1</div>
+                            <div class="mt-2 mb-2"># Configurar DNS</div>
+                            <div>echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-green-800 p-4 rounded-lg mb-4">
+                        <h4 class="font-bold mb-3">Método Permanente (Ubuntu/Debian):</h4>
+                        <div class="bg-black text-green-400 p-3 rounded font-mono text-sm">
+                            <div class="mb-2"># Editar archivo de configuración</div>
+                            <div>sudo nano /etc/netplan/01-network-manager-all.yaml</div>
+                            <div class="mt-2 mb-2"># Contenido del archivo:</div>
+                            <div class="text-yellow-400">
+                                network:<br>
+                                &nbsp;&nbsp;version: 2<br>
+                                &nbsp;&nbsp;ethernets:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;eth0:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [192.168.1.100/24]<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gateway4: 192.168.1.1<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;nameservers:<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;addresses: [8.8.8.8, 8.8.4.4]
+                            </div>
+                            <div class="mt-2 mb-2"># Aplicar cambios</div>
+                            <div>sudo netplan apply</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-green-100 dark:bg-green-800 p-3 rounded">
+                        <h5 class="font-bold mb-2">Comandos útiles de diagnóstico:</h5>
+                        <ul class="text-sm space-y-1 font-mono">
+                            <li><strong>ifconfig</strong> - Ver interfaces de red</li>
+                            <li><strong>ip addr show</strong> - Ver direcciones IP</li>
+                            <li><strong>ping -c 4 8.8.8.8</strong> - Probar conectividad</li>
+                            <li><strong>dig google.com</strong> - Probar DNS</li>
+                            <li><strong>traceroute google.com</strong> - Rastrear ruta</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnóstico de Problemas -->
+            <div class="bg-orange-50 dark:bg-orange-900 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 text-orange-600">🔍 Diagnóstico de Problemas de Red</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-3">Metodología de Diagnóstico:</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded border-l-4 border-red-500">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <div class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">1</div>
+                                    <strong>Verificar Conectividad Física</strong>
+                                </div>
+                                <ul class="text-sm list-disc list-inside ml-8">
+                                    <li>Cables conectados correctamente</li>
+                                    <li>LEDs de red encendidos</li>
+                                    <li>Dispositivos encendidos</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded border-l-4 border-orange-500">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <div class="bg-orange-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">2</div>
+                                    <strong>Verificar Configuración IP</strong>
+                                </div>
+                                <ul class="text-sm list-disc list-inside ml-8">
+                                    <li>Dirección IP válida</li>
+                                    <li>Máscara de subred correcta</li>
+                                    <li>Gateway configurado</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded border-l-4 border-yellow-500">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <div class="bg-yellow-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">3</div>
+                                    <strong>Probar Conectividad Local</strong>
+                                </div>
+                                <ul class="text-sm list-disc list-inside ml-8">
+                                    <li>Ping a localhost (127.0.0.1)</li>
+                                    <li>Ping a la propia IP</li>
+                                    <li>Ping al gateway</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded border-l-4 border-green-500">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <div class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">4</div>
+                                    <strong>Probar Conectividad Externa</strong>
+                                </div>
+                                <ul class="text-sm list-disc list-inside ml-8">
+                                    <li>Ping a DNS público (8.8.8.8)</li>
+                                    <li>Ping a sitios web por IP</li>
+                                    <li>Resolución de nombres DNS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold mb-3">Problemas Comunes y Soluciones:</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded">
+                                <h5 class="font-bold text-red-600 mb-2">❌ Sin conectividad</h5>
+                                <ul class="text-sm list-disc list-inside">
+                                    <li>Verificar cables y conexiones</li>
+                                    <li>Reiniciar adaptador de red</li>
+                                    <li>Comprobar configuración IP</li>
+                                    <li>Verificar firewall</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded">
+                                <h5 class="font-bold text-yellow-600 mb-2">⚠️ Conectividad lenta</h5>
+                                <ul class="text-sm list-disc list-inside">
+                                    <li>Verificar ancho de banda</li>
+                                    <li>Comprobar congestión de red</li>
+                                    <li>Actualizar drivers</li>
+                                    <li>Optimizar MTU</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-orange-800 p-3 rounded">
+                                <h5 class="font-bold text-blue-600 mb-2">🌐 Problemas DNS</h5>
+                                <ul class="text-sm list-disc list-inside">
+                                    <li>Cambiar servidores DNS</li>
+                                    <li>Limpiar caché DNS</li>
+                                    <li>Verificar archivo hosts</li>
+                                    <li>Comprobar configuración DNS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Herramientas de Red -->
+            <div class="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">🛠️ Herramientas de Configuración y Diagnóstico</h3>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                        <h4 class="font-bold mb-3 text-blue-600">Herramientas Windows</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>ipconfig:</strong> Configuración IP</li>
+                            <li><strong>ping:</strong> Probar conectividad</li>
+                            <li><strong>tracert:</strong> Rastrear ruta</li>
+                            <li><strong>nslookup:</strong> Consultas DNS</li>
+                            <li><strong>netstat:</strong> Conexiones activas</li>
+                            <li><strong>arp:</strong> Tabla ARP</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                        <h4 class="font-bold mb-3 text-green-600">Herramientas Linux</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>ifconfig:</strong> Configuración interfaces</li>
+                            <li><strong>ip:</strong> Herramienta moderna</li>
+                            <li><strong>ping:</strong> Probar conectividad</li>
+                            <li><strong>traceroute:</strong> Rastrear ruta</li>
+                            <li><strong>dig:</strong> Consultas DNS avanzadas</li>
+                            <li><strong>netstat:</strong> Estadísticas de red</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded">
+                        <h4 class="font-bold mb-3 text-purple-600">Herramientas Gráficas</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><strong>Wireshark:</strong> Captura de paquetes</li>
+                            <li><strong>Advanced IP Scanner:</strong> Escaneo de red</li>
+                            <li><strong>PuTTY:</strong> Cliente SSH/Telnet</li>
+                            <li><strong>Network Monitor:</strong> Monitoreo de red</li>
+                            <li><strong>WiFi Analyzer:</strong> Análisis inalámbrico</li>
+                            <li><strong>Iperf:</strong> Pruebas de rendimiento</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examen Section -->
+        <section id="examen" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">📝 Examen de Redes de Computadoras</h2>
+            
+            <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 text-blue-600">Instrucciones</h3>
+                <ul class="list-disc list-inside space-y-2">
+                    <li>El examen consta de 20 preguntas de selección múltiple</li>
+                    <li>Cada pregunta vale 1 punto, para un total de 20 puntos</li>
+                    <li>Selecciona la respuesta que consideres correcta</li>
+                    <li>Al finalizar, podrás ver tu calificación y las respuestas correctas</li>
+                    <li>Se requiere un mínimo de 70% para aprobar</li>
+                </ul>
+            </div>
+
+            <div id="exam-container">
+                <div id="exam-questions" class="space-y-6"></div>
+                
+                <div class="mt-8 text-center">
+                    <button id="submit-exam" onclick="submitExam()" class="bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-600 transition-colors">
+                        Enviar Examen
+                    </button>
+                </div>
+                
+                <div id="exam-results" class="hidden mt-8"></div>
+            </div>
+        </section>
+
+        <!-- Actividades Section -->
+        <section id="actividades" class="section-content hidden">
+            <h2 class="text-3xl font-bold mb-6 text-primary">🎯 Retos y Actividades</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <!-- Retos Prácticos -->
+                <div class="bg-red-50 dark:bg-red-900 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-red-600">🏆 Retos Prácticos</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white dark:bg-red-800 p-4 rounded-lg border-l-4 border-red-500">
+                            <h4 class="font-bold mb-2">Reto 1: Diseño de Red Empresarial</h4>
+                            <p class="text-sm mb-2"><strong>Dificultad:</strong> ⭐⭐⭐</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Diseñar la infraestructura de red para una empresa de 100 empleados distribuidos en 3 pisos.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Seleccionar topología apropiada</li>
+                                    <li>Definir esquema de direccionamiento IP</li>
+                                    <li>Especificar hardware necesario</li>
+                                    <li>Considerar seguridad y redundancia</li>
+                                </ul>
+                                <p class="mt-2"><strong>Entregable:</strong> Diagrama de red + especificaciones técnicas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-red-800 p-4 rounded-lg border-l-4 border-red-500">
+                            <h4 class="font-bold mb-2">Reto 2: Configuración de Red Doméstica</h4>
+                            <p class="text-sm mb-2"><strong>Dificultad:</strong> ⭐⭐</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Configurar una red doméstica con múltiples dispositivos y segmentación.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Configurar router WiFi</li>
+                                    <li>Crear redes separadas (invitados, IoT)</li>
+                                    <li>Implementar control parental</li>
+                                    <li>Optimizar rendimiento</li>
+                                </ul>
+                                <p class="mt-2"><strong>Entregable:</strong> Manual de configuración paso a paso</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-red-800 p-4 rounded-lg border-l-4 border-red-500">
+                            <h4 class="font-bold mb-2">Reto 3: Diagnóstico de Problemas</h4>
+                            <p class="text-sm mb-2"><strong>Dificultad:</strong> ⭐⭐⭐⭐</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Resolver 5 escenarios de problemas de red comunes.</p>
+                            <div class="text-xs">
+                                <strong>Escenarios incluyen:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Conectividad intermitente</li>
+                                    <li>Problemas de DNS</li>
+                                    <li>Conflictos de IP</li>
+                                    <li>Rendimiento degradado</li>
+                                    <li>Problemas de routing</li>
+                                </ul>
+                                <p class="mt-2"><strong>Entregable:</strong> Informe de diagnóstico + soluciones implementadas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trabajos Grupales -->
+                <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">👥 Trabajos Grupales</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white dark:bg-green-800 p-4 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-bold mb-2">Proyecto 1: Simulación de Red con Packet Tracer</h4>
+                            <p class="text-sm mb-2"><strong>Equipos:</strong> 3-4 estudiantes</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Crear y simular una red compleja usando Cisco Packet Tracer.</p>
+                            <div class="text-xs">
+                                <strong>Entregables:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Archivo .pkt con simulación funcional</li>
+                                    <li>Documentación técnica completa</li>
+                                    <li>Video demostrativo (10 min)</li>
+                                    <li>Presentación del proyecto</li>
+                                </ul>
+                                <p class="mt-2"><strong>Fecha límite:</strong> 3 semanas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-green-800 p-4 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-bold mb-2">Proyecto 2: Análisis Comparativo de Protocolos</h4>
+                            <p class="text-sm mb-2"><strong>Equipos:</strong> 4-5 estudiantes</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Investigar y comparar diferentes protocolos de red.</p>
+                            <div class="text-xs">
+                                <strong>Entregables:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Informe técnico de 15 páginas</li>
+                                    <li>Tabla comparativa detallada</li>
+                                    <li>Casos de uso específicos</li>
+                                    <li>Recomendaciones de implementación</li>
+                                </ul>
+                                <p class="mt-2"><strong>Fecha límite:</strong> 2 semanas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-green-800 p-4 rounded-lg border-l-4 border-green-500">
+                            <h4 class="font-bold mb-2">Proyecto 3: Implementación de Red Real</h4>
+                            <p class="text-sm mb-2"><strong>Equipos:</strong> 2-3 estudiantes</p>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Configurar físicamente una red pequeña con equipos reales.</p>
+                            <div class="text-xs">
+                                <strong>Entregables:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Red física funcional</li>
+                                    <li>Documentación de configuración</li>
+                                    <li>Pruebas de conectividad</li>
+                                    <li>Manual de troubleshooting</li>
+                                </ul>
+                                <p class="mt-2"><strong>Fecha límite:</strong> 4 semanas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tareas Individuales -->
+            <div class="bg-purple-50 dark:bg-purple-900 p-6 rounded-lg mb-8">
+                <h3 class="text-2xl font-bold mb-4 text-purple-600">📚 Tareas de Investigación Individual</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="bg-white dark:bg-purple-800 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h4 class="font-bold mb-2">Tarea 1: Evolución de Ethernet</h4>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Investigar la evolución del estándar Ethernet desde sus inicios hasta la actualidad.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Historia cronológica detallada</li>
+                                    <li>Especificaciones técnicas por versión</li>
+                                    <li>Ventajas y limitaciones</li>
+                                    <li>Futuro del estándar</li>
+                                </ul>
+                                <p class="mt-2"><strong>Formato:</strong> Ensayo de 8 páginas</p>
+                                <p><strong>Fecha límite:</strong> 1 semana</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-purple-800 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h4 class="font-bold mb-2">Tarea 2: IPv6 vs IPv4</h4>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Análisis comparativo exhaustivo entre IPv4 e IPv6.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Diferencias técnicas</li>
+                                    <li>Ventajas y desventajas</li>
+                                    <li>Estado de adopción mundial</li>
+                                    <li>Estrategias de migración</li>
+                                </ul>
+                                <p class="mt-2"><strong>Formato:</strong> Informe técnico con gráficos</p>
+                                <p><strong>Fecha límite:</strong> 10 días</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white dark:bg-purple-800 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h4 class="font-bold mb-2">Tarea 3: Seguridad en Redes</h4>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Investigar amenazas de seguridad actuales en redes y contramedidas.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Catálogo de amenazas actuales</li>
+                                    <li>Métodos de ataque comunes</li>
+                                    <li>Medidas preventivas</li>
+                                    <li>Herramientas de seguridad</li>
+                                </ul>
+                                <p class="mt-2"><strong>Formato:</strong> Presentación interactiva</p>
+                                <p><strong>Fecha límite:</strong> 2 semanas</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-purple-800 p-4 rounded-lg border-l-4 border-purple-500">
+                            <h4 class="font-bold mb-2">Tarea 4: Redes Inalámbricas</h4>
+                            <p class="text-sm mb-2"><strong>Objetivo:</strong> Estudio completo de tecnologías de redes inalámbricas.</p>
+                            <div class="text-xs">
+                                <strong>Requisitos:</strong>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li>Estándares WiFi (802.11)</li>
+                                    <li>Tecnologías móviles (3G, 4G, 5G)</li>
+                                    <li>Bluetooth y otras tecnologías PAN</li>
+                                    <li>Comparación de rendimiento</li>
+                                </ul>
+                                <p class="mt-2"><strong>Formato:</strong> Informe con simulaciones</p>
+                                <p><strong>Fecha límite:</strong> 2 semanas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Criterios de Evaluación -->
+            <div class="bg-yellow-50 dark:bg-yellow-900 p-6 rounded-lg mb-8">
+                <h3 class="text-xl font-bold mb-4 text-yellow-800 dark:text-yellow-200">📊 Criterios de Evaluación</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-2">Retos Prácticos (20%)</h4>
+                        <ul class="text-sm list-disc list-inside space-y-1">
+                            <li>Funcionalidad de la solución (40%)</li>
+                            <li>Documentación técnica (30%)</li>
+                            <li>Innovación y creatividad (20%)</li>
+                            <li>Presentación (10%)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Proyectos Grupales (35%)</h4>
+                        <ul class="text-sm list-disc list-inside space-y-1">
+                            <li>Calidad técnica (35%)</li>
+                            <li>Trabajo en equipo (25%)</li>
+                            <li>Documentación (25%)</li>
+                            <li>Presentación oral (15%)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Tareas Individuales (20%)</h4>
+                        <ul class="text-sm list-disc list-inside space-y-1">
+                            <li>Profundidad de investigación (40%)</li>
+                            <li>Calidad de fuentes (25%)</li>
+                            <li>Análisis crítico (25%)</li>
+                            <li>Presentación (10%)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Laboratorios Virtuales -->
+            <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4 text-blue-600">💻 Laboratorios Virtuales Recomendados</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold mb-2">Herramientas de Simulación</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• <strong>Cisco Packet Tracer:</strong> Simulación de redes Cisco</li>
+                            <li>• <strong>GNS3:</strong> Emulación de equipos reales</li>
+                            <li>• <strong>EVE-NG:</strong> Laboratorio virtual avanzado</li>
+                            <li>• <strong>Mininet:</strong> Simulación de redes SDN</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2">Plataformas de Práctica</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• <strong>VirtualBox/VMware:</strong> Máquinas virtuales</li>
+                            <li>• <strong>Docker:</strong> Contenedores de red</li>
+                            <li>• <strong>Wireshark:</strong> Análisis de protocolos</li>
+                            <li>• <strong>Netacad:</strong> Cursos interactivos de Cisco</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <h3 class="text-xl font-bold mb-2">🌐 "Conectando el mundo, un cable a la vez" 🔗</h3>
+                <p class="text-gray-300">Las redes son el corazón de la era digital</p>
+            </div>
+            <div class="border-t border-gray-600 pt-4">
+                <p class="text-lg font-semibold">INSTRUCTOR: GUNAR CASTRO IÑIGO - 2025</p>
+                <p class="text-gray-400 text-sm mt-2">Material de Estudios - Redes de Computadoras</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('fade-in');
+            }
+            
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-white', 'bg-opacity-40');
+                btn.classList.add('bg-white', 'bg-opacity-20');
+            });
+            
+            // Highlight active button
+            const activeBtn = event.target;
+            activeBtn.classList.remove('bg-opacity-20');
+            activeBtn.classList.add('bg-opacity-40');
+
+            // Initialize exam if exam section is shown
+            if (sectionId === 'examen') {
+                initializeExam();
+            }
+        }
+
+        // Exam Questions
+        const examQuestions = [
+            {
+                question: "¿Cuál es la principal diferencia entre una LAN y una WAN?",
+                options: [
+                    "La velocidad de transmisión",
+                    "El área geográfica que cubren",
+                    "El tipo de cables utilizados",
+                    "El número de usuarios"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuántas capas tiene el modelo OSI?",
+                options: [
+                    "5 capas",
+                    "6 capas",
+                    "7 capas",
+                    "8 capas"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué capa del modelo OSI se encarga del enrutamiento?",
+                options: [
+                    "Capa de Enlace",
+                    "Capa de Red",
+                    "Capa de Transporte",
+                    "Capa de Sesión"
+                ],
+                correct: 1
+            },
+            {
+                question: "En la topología estrella, ¿qué sucede si falla el nodo central?",
+                options: [
+                    "Solo un dispositivo se desconecta",
+                    "Toda la red deja de funcionar",
+                    "La red sigue funcionando normalmente",
+                    "Solo la mitad de la red se afecta"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la máscara de subred por defecto para una dirección IP clase C?",
+                options: [
+                    "255.0.0.0",
+                    "255.255.0.0",
+                    "255.255.255.0",
+                    "255.255.255.255"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué protocolo se utiliza para asignar direcciones IP automáticamente?",
+                options: [
+                    "DNS",
+                    "HTTP",
+                    "DHCP",
+                    "FTP"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es el rango de direcciones IP privadas clase A?",
+                options: [
+                    "192.168.0.0 - 192.168.255.255",
+                    "172.16.0.0 - 172.31.255.255",
+                    "10.0.0.0 - 10.255.255.255",
+                    "127.0.0.0 - 127.255.255.255"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué topología de red ofrece la mayor tolerancia a fallos?",
+                options: [
+                    "Bus",
+                    "Estrella",
+                    "Anillo",
+                    "Malla"
+                ],
+                correct: 3
+            },
+            {
+                question: "¿Cuántos bits tiene una dirección IPv4?",
+                options: [
+                    "16 bits",
+                    "32 bits",
+                    "64 bits",
+                    "128 bits"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuántos bits tiene una dirección IPv6?",
+                options: [
+                    "32 bits",
+                    "64 bits",
+                    "96 bits",
+                    "128 bits"
+                ],
+                correct: 3
+            },
+            {
+                question: "¿Qué significa TCP en TCP/IP?",
+                options: [
+                    "Transfer Control Protocol",
+                    "Transmission Control Protocol",
+                    "Transport Control Protocol",
+                    "Terminal Control Protocol"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Cuál es la función principal de un router?",
+                options: [
+                    "Conectar dispositivos en una LAN",
+                    "Enrutar paquetes entre diferentes redes",
+                    "Amplificar señales de red",
+                    "Filtrar virus informáticos"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué protocolo se utiliza para resolver nombres de dominio a direcciones IP?",
+                options: [
+                    "DHCP",
+                    "DNS",
+                    "HTTP",
+                    "FTP"
+                ],
+                correct: 1
+            },
+            {
+                question: "En el modelo TCP/IP, ¿cuántas capas hay?",
+                options: [
+                    "3 capas",
+                    "4 capas",
+                    "5 capas",
+                    "7 capas"
+                ],
+                correct: 1
+            },
+            {
+                question: "¿Qué comando de Windows se utiliza para ver la configuración IP?",
+                options: [
+                    "netstat",
+                    "ping",
+                    "ipconfig",
+                    "tracert"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es la dirección IP de loopback?",
+                options: [
+                    "192.168.1.1",
+                    "10.0.0.1",
+                    "127.0.0.1",
+                    "172.16.0.1"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué topología combina las características de estrella y bus?",
+                options: [
+                    "Anillo",
+                    "Malla",
+                    "Árbol",
+                    "Híbrida"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es la principal ventaja de la topología bus?",
+                options: [
+                    "Alta confiabilidad",
+                    "Fácil detección de fallas",
+                    "Bajo costo de implementación",
+                    "Alto rendimiento"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Qué tipo de cable se utiliza comúnmente en redes Ethernet?",
+                options: [
+                    "Cable coaxial",
+                    "Fibra óptica",
+                    "Par trenzado",
+                    "Cable serial"
+                ],
+                correct: 2
+            },
+            {
+                question: "¿Cuál es el alcance típico de una red PAN?",
+                options: [
+                    "1-10 metros",
+                    "10-100 metros",
+                    "100-1000 metros",
+                    "Más de 1 kilómetro"
+                ],
+                correct: 0
+            }
+        ];
+
+        let currentExamState = {
+            answers: {},
+            submitted: false
+        };
+
+        function initializeExam() {
+            if (currentExamState.submitted) return;
+            
+            const questionsContainer = document.getElementById('exam-questions');
+            questionsContainer.innerHTML = '';
+            
+            examQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'bg-gray-50 dark:bg-gray-800 p-6 rounded-lg border';
+                
+                questionDiv.innerHTML = `
+                    <h4 class="font-bold text-lg mb-4">${index + 1}. ${q.question}</h4>
+                    <div class="space-y-2">
+                        ${q.options.map((option, optionIndex) => `
+                            <label class="flex items-center space-x-3 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 p-2 rounded">
+                                <input type="radio" name="question_${index}" value="${optionIndex}" 
+                                       onchange="saveAnswer(${index}, ${optionIndex})"
+                                       class="w-4 h-4 text-primary">
+                                <span>${String.fromCharCode(65 + optionIndex)}. ${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionDiv);
+            });
+        }
+
+        function saveAnswer(questionIndex, answerIndex) {
+            currentExamState.answers[questionIndex] = answerIndex;
+        }
+
+        function submitExam() {
+            if (currentExamState.submitted) return;
+            
+            const totalQuestions = examQuestions.length;
+            const answeredQuestions = Object.keys(currentExamState.answers).length;
+            
+            if (answeredQuestions < totalQuestions) {
+                showCustomAlert(`Has respondido ${answeredQuestions} de ${totalQuestions} preguntas. ¿Estás seguro de enviar el examen?`, () => {
+                    processExamResults();
+                });
+                return;
+            }
+            
+            processExamResults();
+        }
+
+        function processExamResults() {
+            currentExamState.submitted = true;
+            
+            let correctAnswers = 0;
+            const results = [];
+            
+            examQuestions.forEach((q, index) => {
+                const userAnswer = currentExamState.answers[index];
+                const isCorrect = userAnswer === q.correct;
+                if (isCorrect) correctAnswers++;
+                
+                results.push({
+                    question: q.question,
+                    userAnswer: userAnswer !== undefined ? q.options[userAnswer] : 'No respondida',
+                    correctAnswer: q.options[q.correct],
+                    isCorrect: isCorrect
+                });
+            });
+            
+            const score = (correctAnswers / examQuestions.length) * 100;
+            displayResults(correctAnswers, examQuestions.length, score, results);
+            
+            // Disable form
+            const inputs = document.querySelectorAll('#exam-questions input');
+            inputs.forEach(input => input.disabled = true);
+            document.getElementById('submit-exam').style.display = 'none';
+        }
+
+        function displayResults(correct, total, score, results) {
+            const resultsContainer = document.getElementById('exam-results');
+            
+            let gradeColor = 'text-red-600';
+            let gradeText = 'Reprobado - Necesitas estudiar más';
+            
+            if (score >= 90) {
+                gradeColor = 'text-green-600';
+                gradeText = 'Excelente - Dominas el tema';
+            } else if (score >= 80) {
+                gradeColor = 'text-blue-600';
+                gradeText = 'Muy bien - Buen conocimiento';
+            } else if (score >= 70) {
+                gradeColor = 'text-yellow-600';
+                gradeText = 'Aprobado - Conocimiento suficiente';
+            } else if (score >= 60) {
+                gradeColor = 'text-orange-600';
+                gradeText = 'Insuficiente - Necesitas repasar';
+            }
+            
+            resultsContainer.innerHTML = `
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold mb-4">📊 Resultados del Examen</h3>
+                    <div class="grid md:grid-cols-3 gap-4 mb-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">${correct}/${total}</div>
+                            <div class="text-sm">Respuestas Correctas</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">${score.toFixed(1)}%</div>
+                            <div class="text-sm">Calificación</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold ${gradeColor.replace('text-', 'text-white')}">
+                                ${score >= 70 ? 'APROBADO' : 'REPROBADO'}
+                            </div>
+                            <div class="text-sm">${gradeText}</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 space-y-4">
+                    <h4 class="text-xl font-bold">📋 Revisión de Respuestas</h4>
+                    ${results.map((result, index) => `
+                        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg border-l-4 ${result.isCorrect ? 'border-green-500' : 'border-red-500'}">
+                            <h5 class="font-bold mb-2">${index + 1}. ${result.question}</h5>
+                            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <strong>Tu respuesta:</strong> 
+                                    <span class="${result.isCorrect ? 'text-green-600' : 'text-red-600'}">${result.userAnswer}</span>
+                                </div>
+                                <div>
+                                    <strong>Respuesta correcta:</strong> 
+                                    <span class="text-green-600">${result.correctAnswer}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            resultsContainer.classList.remove('hidden');
+        }
+
+        function showCustomAlert(message, onConfirm) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-md w-full mx-4">
+                    <p class="text-gray-700 dark:text-gray-300 mb-6">${message}</p>
+                    <div class="flex justify-end space-x-3">
+                        <button class="px-4 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded" onclick="this.closest('.fixed').remove()">Cancelar</button>
+                        <button class="px-4 py-2 bg-primary text-white hover:bg-blue-600 rounded" onclick="this.closest('.fixed').remove(); if(${!!onConfirm}) (${onConfirm})()">Continuar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Initialize with home section
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('inicio');
+        });
+    </script>
+</body>
+</html>
